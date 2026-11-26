@@ -1,0 +1,39 @@
+﻿<Styles
+    xmlns="https://github.com/avaloniaui"
+    xmlns:controls="clr-namespace:CocoonGameLauncher.Controls"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StyleInclude Source="avares://CocoonGameLauncher/Assets/Styles/Button.axaml" />
+    <StyleInclude Source="avares://CocoonGameLauncher/Assets/Styles/Path.axaml" />
+    <StyleInclude Source="avares://CocoonGameLauncher/Assets/Styles/Textblock.axaml" />
+
+    <Style Selector="Viewbox">
+        <Setter Property="MinHeight" Value="540" />
+        <Setter Property="MinWidth" Value="960" />
+
+        <Style Selector="^ &gt; Grid">
+            <Setter Property="Height" Value="1080" />
+            <Setter Property="Width" Value="1920" />
+        </Style>
+    </Style>
+
+    <Style Selector="Canvas">
+        <Setter Property="Width" Value="200" />
+        <Setter Property="Height" Value="200" />
+    </Style>
+    <ContainerQuery Name="MainContainer" Query="max-width:900">
+        <Style Selector="Canvas">
+            <Setter Property="Width" Value="100" />
+            <Setter Property="Height" Value="100" />
+        </Style>
+    </ContainerQuery>
+
+    <Style Selector="controls|XmbListBox">
+        <Style Selector="^ ListBoxItem">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="MinHeight" Value="0" />
+        </Style>
+        <Style Selector="^ ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter, ^ ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter, ^ ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter, ^ ListBoxItem:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+    </Style>
+</Styles>

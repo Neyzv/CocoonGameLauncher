@@ -7,8 +7,8 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <Folder Include="Models\"/>
         <AvaloniaResource Include="Assets\**"/>
+        <AvaloniaResource Remove="Content\Videos\**" />
     </ItemGroup>
 
     <ItemGroup>
@@ -21,10 +21,18 @@
             <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
         </PackageReference>
         <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2"/>
+        <PackageReference Include="FFmpegVideoPlayer.Avalonia" Version="3.0.4" />
         <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
     </ItemGroup>
 
     <ItemGroup>
       <ProjectReference Include="..\..\lib\CocoonGameLauncher.Core\CocoonGameLauncher.Core.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Content Include="Content\Videos\**\*" Visible="false">
+            <TargetPath>Assets\Videos\%(RecursiveDir)%(Filename)%(Extension)</TargetPath>
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </Content>
     </ItemGroup>
 </Project>

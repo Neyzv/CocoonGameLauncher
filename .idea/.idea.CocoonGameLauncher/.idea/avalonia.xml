@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AvaloniaProject">
+    <option name="projectPerEditor">
+      <map>
+        <entry key="src/CocoonGameLauncher/App.axaml" value="src/CocoonGameLauncher/CocoonGameLauncher.csproj" />
+        <entry key="src/CocoonGameLauncher/Assets/Resources/Animation.axaml" value="src/CocoonGameLauncher/CocoonGameLauncher.csproj" />
+        <entry key="src/CocoonGameLauncher/Assets/Resources/Brushes.axaml" value="src/CocoonGameLauncher/CocoonGameLauncher.csproj" />
+        <entry key="src/CocoonGameLauncher/Assets/Resources/Common.axaml" value="src/CocoonGameLauncher/CocoonGameLauncher.csproj" />
+        <entry key="src/CocoonGameLauncher/Assets/Resources/Shadows.axaml" value="src/CocoonGameLauncher/CocoonGameLauncher.csproj" />
+        <entry key="src/CocoonGameLauncher/Assets/Resources/Svg.axaml" value="src/CocoonGameLauncher/CocoonGameLauncher.csproj" />
+        <entry key="src/CocoonGameLauncher/Assets/Styles/Button.axaml" value="src/CocoonGameLauncher/CocoonGameLauncher.csproj" />
+        <entry key="src/CocoonGameLauncher/Assets/Styles/Buttons.axaml" value="src/CocoonGameLauncher/CocoonGameLauncher.csproj" />
+        <entry key="src/CocoonGameLauncher/Assets/Styles/Common.axaml" value="src/CocoonGameLauncher/CocoonGameLauncher.csproj" />
+        <entry key="src/CocoonGameLauncher/Assets/Styles/Path.axaml" value="src/CocoonGameLauncher/CocoonGameLauncher.csproj" />
+        <entry key="src/CocoonGameLauncher/Assets/Styles/Textblock.axaml" value="src/CocoonGameLauncher/CocoonGameLauncher.csproj" />
+        <entry key="src/CocoonGameLauncher/Views/MainWindow.axaml" value="src/CocoonGameLauncher/CocoonGameLauncher.csproj" />
+      </map>
+    </option>
+  </component>
+</project>

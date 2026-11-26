@@ -24,7 +24,6 @@ public sealed class ResolvedViewModel
             throw new InvalidOperationException($"'{ViewModel.FullName}' is not a Subclass of '{nameof(ObservableObject)}'.");
 
         return App.ServiceProvider.GetService(ViewModel)
-               ?? ActivatorUtilities.CreateInstance(App.ServiceProvider, ViewModel)
-               ?? throw new Exception($"'{ViewModel.FullName}' is not a valid ViewModel.");
+               ?? ActivatorUtilities.CreateInstance(App.ServiceProvider, ViewModel);
     }
 }

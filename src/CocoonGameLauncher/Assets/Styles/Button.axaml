@@ -1,0 +1,38 @@
+﻿<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style Selector="Button">
+        <Style.Resources>
+            <SolidColorBrush Color="Transparent" x:Key="ButtonBackgroundPointerOver" />
+            <SolidColorBrush Color="Transparent" x:Key="ButtonBackgroundPressed" />
+            <SolidColorBrush Color="Transparent" x:Key="ButtonBackgroundDisabled" />
+
+            <SolidColorBrush Color="Transparent" x:Key="ButtonBorderBrushPointerOver" />
+            <SolidColorBrush Color="Transparent" x:Key="ButtonBorderBrushPressed" />
+            <SolidColorBrush Color="Transparent" x:Key="ButtonBorderBrushDisabled" />
+        </Style.Resources>
+
+        <Style Selector="^.Path">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Height="{TemplateBinding Height}"
+                        Transitions="{TemplateBinding Transitions}"
+                        Width="{TemplateBinding Width}">
+                        <ContentPresenter
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            Content="{TemplateBinding Content}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            HorizontalAlignment="Center"
+                            Padding="{TemplateBinding Padding}"
+                            VerticalAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+    </Style>
+</Styles>

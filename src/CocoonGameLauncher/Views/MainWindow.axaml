@@ -1,21 +1,119 @@
-<Window xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:vm="using:CocoonGameLauncher.ViewModels"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:markup="using:CocoonGameLauncher.MarkupExtensions"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-        x:Class="CocoonGameLauncher.Views.MainWindow"
-        x:DataType="vm:MainViewModel"
-        Icon="/Assets/avalonia-logo.ico"
-        Title="CocoonGameLauncher">
-    
+<Window
+    Background="Black"
+    Icon="/Assets/avalonia-logo.ico"
+    Title="CocoonGameLauncher"
+    WindowState="Maximized"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d"
+    x:Class="CocoonGameLauncher.Views.MainWindow"
+    x:DataType="vm:MainViewModel"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:ffmpeg="clr-namespace:Avalonia.FFmpegVideoPlayer;assembly=Avalonia.FFmpegVideoPlayer"
+    xmlns:local="using:CocoonGameLauncher.Controls"
+    xmlns:markup="using:CocoonGameLauncher.MarkupExtensions"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:CocoonGameLauncher.ViewModels"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Design.DataContext>
+        <vm:MainViewModel />
+    </Design.DataContext>
+
     <Window.DataContext>
         <markup:ResolvedViewModel ViewModel="{x:Type vm:MainViewModel}" />
     </Window.DataContext>
 
-    <TextBox Text="{Binding Greeting}"
-             HorizontalAlignment="Center"
-             VerticalAlignment="Center" />
+    <Panel Container.Name="MainContainer" Container.Sizing="Width">
+        <ffmpeg:VideoPlayerControl
+            AudioPlayerFactory="{x:Null}"
+            AutoPlay="True"
+            EnableKeyboardShortcuts="False"
+            Focusable="False"
+            IsHitTestVisible="False"
+            IsTabStop="False"
+            Name="BackgroundVideo"
+            ShowControls="False"
+            Source="{Binding VideoSource, Mode=OneWay}"
+            VideoStretch="UniformToFill" />
 
+        <Viewbox
+            HorizontalAlignment="Left"
+            Stretch="Uniform"
+            StretchDirection="DownOnly"
+            VerticalAlignment="Top">
+            <Grid>
+                <StackPanel
+                    HorizontalAlignment="Left"
+                    Margin="100,50"
+                    Orientation="Horizontal"
+                    Spacing="13"
+                    VerticalAlignment="Top">
+                    <Path
+                        Data="{StaticResource Settings}"
+                        Fill="WhiteSmoke"
+                        StrokeJoin="Round"
+                        StrokeLineCap="Round" />
+
+                    <Button
+                        Classes="Path"
+                        Click="RefreshBtn_OnClick"
+                        Command="{Binding AssignRandomVideoSourceCommand, Mode=OneWay}"
+                        Name="RefreshBtn">
+                        <Path
+                            Data="{StaticResource Refresh}"
+                            Name="RefreshIcon"
+                            Stretch="UniformToFill"
+                            Stroke="WhiteSmoke"
+                            StrokeJoin="Round"
+                            StrokeLineCap="Round"
+                            StrokeThickness="3" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Viewbox>
+
+        <Viewbox
+            HorizontalAlignment="Right"
+            Stretch="Uniform"
+            StretchDirection="DownOnly"
+            VerticalAlignment="Top">
+            <Grid>
+                <TextBlock
+                    Classes="Lg"
+                    HorizontalAlignment="Right"
+                    Margin="100,50"
+                    Text="{Binding CurrentTime, Mode=OneWay}"
+                    VerticalAlignment="Top" />
+            </Grid>
+        </Viewbox>
+
+        <local:XmbListBox
+            Anchor="0.25"
+            Grid.Row="0"
+            ItemsSource="{Binding Games}"
+            Margin="0,-100,0,0"
+            Orientation="Horizontal"
+            SelectedGap="50"
+            SelectedIndex="0"
+            SelectedItem="{Binding SelectedGame, Mode=TwoWay}"
+            VerticalAlignment="Center">
+            <local:XmbListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Vertical" Spacing="18">
+                        <Canvas Background="White" />
+
+                        <StackPanel IsVisible="{Binding $parent[ListBoxItem].IsSelected}" VerticalAlignment="Center">
+                            <TextBlock
+                                FontSize="26"
+                                Foreground="White"
+                                HorizontalAlignment="Center"
+                                Text="{Binding Title}" />
+                        </StackPanel>
+                    </StackPanel>
+                </DataTemplate>
+            </local:XmbListBox.ItemTemplate>
+        </local:XmbListBox>
+    </Panel>
 </Window>

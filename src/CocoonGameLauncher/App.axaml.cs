@@ -6,6 +6,7 @@ using CocoonGameLauncher.Core.Extensions;
 using CocoonGameLauncher.Extensions;
 using CocoonGameLauncher.ViewModels;
 using CocoonGameLauncher.Views;
+using FFmpegVideoPlayer.Core;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace CocoonGameLauncher;

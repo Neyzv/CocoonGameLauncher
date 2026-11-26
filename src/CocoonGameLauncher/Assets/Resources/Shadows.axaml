@@ -1,0 +1,9 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DropShadowEffect
+        BlurRadius="2"
+        Color="Black"
+        OffsetX="1"
+        OffsetY="2"
+        Opacity="0.5"
+        x:Key="ShadowMd" />
+</ResourceDictionary>

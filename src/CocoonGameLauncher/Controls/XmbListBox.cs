@@ -80,7 +80,14 @@ public class XmbListBox : ListBox
 
     public void Move(int delta)
     {
-        if (ItemCount == 0) return;
-        SelectedIndex = Math.Clamp(SelectedIndex + delta, 0, ItemCount - 1);
+        if (ItemCount is 0) 
+            return;
+        
+        var newIndex = (SelectedIndex + delta) % ItemCount;
+        
+        if(newIndex < 0)
+            newIndex = ItemCount - 1;
+
+        SelectedIndex = newIndex;
     }
 }

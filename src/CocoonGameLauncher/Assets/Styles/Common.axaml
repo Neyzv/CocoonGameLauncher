@@ -17,13 +17,13 @@
     </Style>
 
     <Style Selector="Canvas">
-        <Setter Property="Width" Value="200" />
-        <Setter Property="Height" Value="200" />
+        <Setter Property="Width" Value="300" />
+        <Setter Property="Height" Value="300" />
     </Style>
     <ContainerQuery Name="MainContainer" Query="max-width:900">
         <Style Selector="Canvas">
-            <Setter Property="Width" Value="100" />
-            <Setter Property="Height" Value="100" />
+            <Setter Property="Width" Value="150" />
+            <Setter Property="Height" Value="150" />
         </Style>
     </ContainerQuery>
 
